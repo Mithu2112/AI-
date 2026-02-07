@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>InfiBot - HR & IT Policy Assistant</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 450px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .chatbox {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .bot { color: #27ae60; margin: 6px 0; }
+        .user { color: #2980b9; text-align: right; margin: 6px 0; }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2980b9;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #1f6391; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">🤖 InfiBot – HR & IT Policy Assistant</div>
+
+    <div class="chatbox" id="chatbox">
+        <div class="bot">Hello! Ask me about company policies like leave, salary, IT security, etc.</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type your question...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+const policies = {
+    leave: "Employees are entitled to 12 casual leaves and 10 sick leaves per year.",
+    attendance: "Office working hours are 9 AM to 6 PM. Late entry beyond 15 minutes requires approval.",
+    salary: "Salary is credited on the last working day of each month.",
+    insurance: "Health insurance covers employees and their dependents.",
+    wfh: "Work From Home is allowed with manager approval.",
+    holiday: "The company provides 10 paid public holidays annually.",
+    security: "Passwords must be at least 8 characters long and must not be shared.",
+    conduct: "Employees must maintain professional behavior and follow the dress code."
+};
+
+function sendMessage() {
+    let inputField = document.getElementById("userInput");
+    let message = inputField.value.toLowerCase();
+    let chatbox = document.getElementById("chatbox");
+
+    if (message.trim() === "") return;
+
+    chatbox.innerHTML += `<div class="user">${inputField.value}</div>`;
+
+    let reply = "Sorry, this information is not in the system. Please contact HR or IT support.";
+
+    for (let key in policies) {
+        if (message.includes(key)) {
+            reply = policies[key];
+            break;
+        }
+    }
+
+    setTimeout(() => {
+        chatbox.innerHTML += `<div class="bot">${reply}</div>`;
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }, 500);
+
+    inputField.value = "";
+}
+</script>
+
+</body>
+</html>
